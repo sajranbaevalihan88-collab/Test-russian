@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Тест по «Ромео и Джульетта»</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="background"></div>
+  <main class="page">
+    <header class="hero">
+      <div class="hero-content">
+        <h1>Тест по трагедии<br>«Ромео и Джульетта»</h1>
+        <p class="subtitle">
+          Проверьте свои знания о бессмертной истории любви и вражды.
+        </p>
+        <button class="btn primary" id="start-btn">Начать тест</button>
+      </div>
+    </header>
+
+    <section class="quiz hidden" id="quiz">
+      <div class="quiz-header">
+        <h2>Тест</h2>
+        <div class="progress">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <p class="progress-text">
+          Вопрос <span id="current-question">1</span> из <span id="total-questions">15</span>
+        </p>
+      </div>
+
+      <form id="quiz-form">
+        <!-- Часть 1: выбор одного ответа -->
+        <div class="quiz-block">
+          <h3>Часть 1. Выберите один правильный ответ</h3>
+
+          <div class="question-card" data-question="1">
+            <p class="question-text">1. В каком городе происходит действие трагедии?</p>
+            <label class="option">
+              <input type="radio" name="q1" value="А" />
+              <span>А) Париж</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="q1" value="Б" />
+              <span>Б) Верона</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="q1" value="В" />
+              <span>В) Лондон</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="q1" value="Г" />
+              <span>Г) Венеция</span>
+            </label>
+            <div class="feedback"></div>
+          </div>
+
+          <div class="question-card" data-question="2">
+            <p class="question-text">2. К каким враждующим семьям принадлежат главные герои?</p>
+            <label class="option">
+              <input type="radio" name="q2" value="А" />
+              <span>А) Капулетти и Монтекки</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="q2" value="Б" />
+              <span>Б) Ланкастеры и Йорки</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="q2" value="В" />
+              <span>В) Смит и Браун</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="q2" value="Г" />
+              <span>Г) Гамлеты и Офелии</span>
+            </label>
+            <div class="feedback"></div>
+          </div>
+
+          <div class="question-card" data-question="3">
+            <p class="question-text">3. Кто был другом Ромео и погиб в поединке с Тибальтом?</p>
+            <label class="option">
+              <input type="radio" name="q3" value="А" />
+              <span>А) Парис</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="q3" value="Б" />
+              <span>Б) Бенволио</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="q3" value="В" />
+              <span>В) Меркуцио</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="q3" value="Г" />
+              <span>Г) Лоренцо</span>
+            </label>
+            <div class="feedback"></div>
+          </div>
+
+          <div class="question-card" data-question="4">
+            <p class="question-text">4. Почему Ромео был изгнан из Вероны?</p>
+            <label class="option">
+              <input type="radio" name="q4" value="А" />
+              <span>А) За кражу</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="q4" value="Б" />
+              <span>Б) За тайную свадьбу</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="q4" value="В" />
+              <span>В) За убийство Тибальта</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="q4" value="Г" />
+              <span>Г) За участие в заговоре</span>
+            </label>
+            <div class="feedback"></div>
+          </div>
+
+          <div class="question-card" data-question="5">
+            <p class="question-text">5. Кто тайно обвенчал Ромео и Джульетту?</p>
+            <label class="option">
+              <input type="radio" name="q5" value="А" />
+              <span>А) Парис</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="q5" value="Б" />
+              <span>Б) Леди Капулетти</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="q5" value="В" />
+              <span>В) Герцог</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="q5" value="Г" />
+              <span>Г) Брат Лоренцо</span>
+            </label>
+            <div class="feedback"></div>
+          </div>
+        </div>
+
+        <!-- Часть 2: соответствие -->
+        <div class="quiz-block">
+          <h3>Часть 2. Установите соответствие</h3>
+          <p class="question-text">
+            6. Соотнесите героя и его характеристику:
+          </p>
+          <div class="matching">
+            <div class="matching-column">
+              <div class="matching-row">
+                <span class="label-left">1) Джульетта</span>
+                <select name="q6_1">
+                  <option value="">— выберите —</option>
+                  <option value="А">А) Вспыльчивый и агрессивный</option>
+                  <option value="Б">Б) Миротворец</option>
+                  <option value="В">В) Кормила и воспитывала героиню</option>
+                  <option value="Г">Г) Смелая и решительная девушка</option>
+                </select>
+              </div>
+              <div class="matching-row">
+                <span class="label-left">2) Тибальт</span>
+                <select name="q6_2">
+                  <option value="">— выберите —</option>
+                  <option value="А">А) Вспыльчивый и агрессивный</option>
+                  <option value="Б">Б) Миротворец</option>
+                  <option value="В">В) Кормила и воспитывала героиню</option>
+                  <option value="Г">Г) Смелая и решительная девушка</option>
+                </select>
+              </div>
+              <div class="matching-row">
+                <span class="label-left">3) Бенволио</span>
+                <select name="q6_3">
+                  <option value="">— выберите —</option>
+                  <option value="А">А) Вспыльчивый и агрессивный</option>
+                  <option value="Б">Б) Миротворец</option>
+                  <option value="В">В) Кормила и воспитывала героиню</option>
+                  <option value="Г">Г) Смелая и решительная девушка</option>
+                </select>
+              </div>
+              <div class="matching-row">
+                <span class="label-left">4) Кормилица</span>
+                <select name="q6_4">
+                  <option value="">— выберите —</option>
+                  <option value="А">А) Вспыльчивый и агрессивный</option>
+                  <option value="Б">Б) Миротворец</option>
+                  <option value="В">В) Кормила и воспитывала героиню</option>
+                  <option value="Г">Г) Смелая и решительная девушка</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <!-- Часть 3: краткий ответ -->
+        <div class="quiz-block">
+          <h3>Часть 3. Краткий ответ</h3>
+
+          <div class="question-card" data-question="7">
+            <p class="question-text">7. Сколько лет было Джульетте?</p>
+            <input type="text" name="q7" placeholder="Ваш ответ" />
+            <div class="feedback"></div>
+          </div>
+
+          <div class="question-card" data-question="8">
+            <p class="question-text">8. Кого родители хотели выдать замуж за Джульетту?</p>
+            <input type="text" name="q8" placeholder="Ваш ответ" />
+            <div class="feedback"></div>
+          </div>
+
+          <div class="question-card" data-question="9">
+            <p class="question-text">9. Что выпила Джульетта, чтобы избежать свадьбы?</p>
+            <input type="text" name="q9" placeholder="Ваш ответ" />
+            <div class="feedback"></div>
+          </div>
+
+          <div class="question-card" data-question="10">
+            <p class="question-text">10. Почему Ромео не получил письмо от брата Лоренцо?</p>
+            <textarea name="q10" rows="2" placeholder="Ваш ответ"></textarea>
+            <div class="feedback"></div>
+          </div>
+        </div>
+
+        <!-- Часть 4: понимание -->
+        <div class="quiz-block">
+          <h3>Часть 4. Вопросы на понимание</h3>
+
+          <div class="question-card" data-question="11">
+            <p class="question-text">11. Главная тема трагедии:</p>
+            <label class="option">
+              <input type="radio" name="q11" value="А" />
+              <span>А) Война</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="q11" value="Б" />
+              <span>Б) Любовь и вражда</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="q11" value="В" />
+              <span>В) Богатство</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="q11" value="Г" />
+              <span>Г) Политика</span>
+            </label>
+            <div class="feedback"></div>
+          </div>
+
+          <div class="question-card" data-question="12">
+            <p class="question-text">12. Как погиб Ромео?</p>
+            <label class="option">
+              <input type="radio" name="q12" value="А" />
+              <span>А) В бою</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="q12" value="Б" />
+              <span>Б) От яда</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="q12" value="В" />
+              <span>В) Был казнён</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="q12" value="Г" />
+              <span>Г) От болезни</span>
+            </label>
+            <div class="feedback"></div>
+          </div>
+
+          <div class="question-card" data-question="13">
+            <p class="question-text">13. Как погибла Джульетта?</p>
+            <label class="option">
+              <input type="radio" name="q13" value="А" />
+              <span>А) От яда</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="q13" value="Б" />
+              <span>Б) Утонула</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="q13" value="В" />
+              <span>В) Заколола себя кинжалом</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="q13" value="Г" />
+              <span>Г) От болезни</span>
+            </label>
+            <div class="feedback"></div>
+          </div>
+
+          <div class="question-card" data-question="14">
+            <p class="question-text">14. Чем заканчивается трагедия?</p>
+            <label class="option">
+              <input type="radio" name="q14" value="А" />
+              <span>А) Свадьбой</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="q14" value="Б" />
+              <span>Б) Победой одной семьи</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="q14" value="В" />
+              <span>В) Примирением семей</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="q14" value="Г" />
+              <span>Г) Изгнанием героев</span>
+            </label>
+            <div class="feedback"></div>
+          </div>
+
+          <div class="question-card" data-question="15">
+            <p class="question-text">15. Жанр произведения:</p>
+            <label class="option">
+              <input type="radio" name="q15" value="А" />
+              <span>А) Комедия</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="q15" value="Б" />
+              <span>Б) Трагедия</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="q15" value="В" />
+              <span>В) Роман</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="q15" value="Г" />
+              <span>Г) Поэма</span>
+            </label>
+            <div class="feedback"></div>
+          </div>
+        </div>
+
+        <div class="quiz-actions">
+          <button type="button" class="btn ghost" id="reset-btn">Сбросить</button>
+          <button type="submit" class="btn primary">Проверить ответы</button>
+        </div>
+      </form>
+
+      <section class="result hidden" id="result">
+        <h3>Ваш результат</h3>
+        <p class="score">
+          Вы набрали <span id="score-value">0</span> из <span id="score-max">15</span> баллов.
+        </p>
+        <p id="score-message"></p>
+      </section>
+    </section>
+
+    <footer class="footer">
+      <p>Тест по трагедии Уильяма Шекспира «Ромео и Джульетта»</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
